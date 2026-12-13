@@ -1,163 +1,38 @@
 :root {
-  --paper: #f3ecdd;
-  --ink: #1b1915;
-  --muted: #625a50;
-  --orange: #ff753c;
-  --line: #cec4b1;
-  --display: "Barlow Condensed", "Arial Narrow", "Nimbus Sans Narrow", Impact, sans-serif;
-  --wrap: 1280px;
+  color-scheme: dark;
+  background: #000;
+  color: #f9f8ff;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  color: var(--ink);
-  background: var(--paper);
-  font: 1rem/1.55 system-ui, sans-serif;
-}
-a { color: inherit; }
-:focus-visible { outline: 3px solid #ba3c10; outline-offset: 5px; }
-.wrap { width: min(var(--wrap), 100% - 2 * clamp(1.25rem, 5vw, 5rem)); margin-inline: auto; }
-.header-inner, .footer-inner, .strip-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.header-inner { position: relative; min-height: 83px; }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  font: 800 1.55rem/.9 var(--display);
-  letter-spacing: -.025em;
-  text-decoration: none;
-}
-.brand small { display: block; margin-top: .32rem; font: 700 .58rem/1 system-ui, sans-serif; letter-spacing: .26em; }
-.brand-mark {
+body { margin: 0; }
+
+.home {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid;
-  border-radius: 50%;
-  font: 1.45rem/1 "DejaVu Sans", sans-serif;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-inline: 1.25rem;
+  background: #000 url("assets/eclipse.webp") center / auto min(100svh, 110vw) no-repeat;
 }
-.button span, .strip-inner a span { font-family: "DejaVu Sans", sans-serif; }
-nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: clamp(1rem, 4vw, 3.5rem); }
-nav a, .footer-inner a { font-size: .9rem; font-weight: 700; text-decoration: none; }
-nav a:hover, .footer-inner a:hover { text-decoration: underline; text-underline-offset: .3em; }
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.2rem;
-  padding: .9rem 1.15rem;
-  background: var(--orange);
-  color: var(--ink);
-  font-size: .77rem;
-  font-weight: 800;
-  letter-spacing: .085em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-.button span { font-size: 1rem; line-height: 1; }
-.button:hover { background: #ff956a; }
-.button-dark { background: var(--ink); color: var(--paper); }
-.button-dark:hover { background: #3d382f; }
 
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 575px;
-  background: var(--ink);
-  color: var(--paper);
-}
-.hero-copy {
-  align-self: center;
-  padding: clamp(2.8rem, 6vw, 6rem) 1.3rem clamp(2.8rem, 6vw, 6rem) max(clamp(1.25rem, 5vw, 5rem), calc((100vw - var(--wrap)) / 2));
-}
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  margin: 0 0 1rem;
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-}
-.dash { display: inline-block; width: 1.45rem; height: 2px; background: currentColor; }
-.hero .eyebrow, .hero em { color: var(--orange); }
-h1, h2 {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 800;
-  line-height: .95;
-  letter-spacing: -.035em;
-}
-h1 { font-size: clamp(3.65rem, 7.1vw, 7rem); }
-h1 em { font-style: normal; }
-h2 { font-size: clamp(3.3rem, 7vw, 6.25rem); }
-.hero-copy > p:not(.eyebrow) { max-width: 34ch; margin: 1.45rem 0 1.75rem; color: #d5cbbc; }
-.hero-photo { position: relative; margin: 0; min-height: 100%; }
-.hero-photo img {
+canvas {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 53% center;
+  pointer-events: none;
 }
-.shop-strip { background: var(--orange); }
-.strip-inner {
-  min-height: 55px;
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .11em;
-  text-transform: uppercase;
-}
-.strip-inner a { text-decoration-thickness: 1px; text-underline-offset: .25em; }
-.star { margin-right: .5rem; font-size: .9rem; }
-.section { padding-block: clamp(3.5rem, 7.5vw, 7.5rem); }
-.services, .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.75rem; }
-.service-list, .service-list dd, .visit-details dl, .visit-details dd { margin: 0; }
-.service-list > div { padding: 1rem 0 1.1rem; border-top: 1px solid var(--line); }
-.service-list > div:last-child { border-bottom: 1px solid var(--line); }
-.service-list dt { display: flex; justify-content: space-between; gap: 1rem; font-weight: 800; font-size: 1.22rem; }
-.service-list dd { margin-top: .25rem; color: var(--muted); }
-.about { background: var(--ink); color: var(--paper); }
-.about .eyebrow { color: var(--orange); }
-.about h2 { font-size: clamp(2.6rem, 5.4vw, 5.1rem); }
-.about .split { align-items: end; }
-.about .split > p { max-width: 42ch; margin: 0; color: #d5cbbc; font-size: 1.1rem; }
-.visit-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.visit-details h3 { margin: 0 0 .5rem; font-size: 1rem; }
-.visit-details address { font-style: normal; color: var(--muted); }
-.visit-details dl > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .55rem; border-top: 1px solid var(--line); font-size: .9rem; }
-.visit-details dd { white-space: nowrap; }
-.site-footer { background: var(--ink); color: var(--paper); padding-block: 1.5rem; }
 
-@media (max-width: 1000px) {
-  .visit-details { grid-template-columns: 1fr; }
-}
-@media (max-width: 760px) {
-  .header-inner { flex-wrap: wrap; padding-block: 1rem; }
-  nav { position: static; transform: none; order: 1; width: 100%; }
-  .hero { grid-template-columns: 1fr; }
-  .hero-copy { padding-right: 1.25rem; }
-  .hero-photo { min-height: 0; aspect-ratio: 4 / 3; }
-  .hero-photo img { object-position: center 36%; }
-  h1 { font-size: clamp(2.75rem, 10.5vw, 6.25rem); }
-  .services, .split { grid-template-columns: 1fr; gap: 1.7rem; }
-  .about h2 { font-size: clamp(2.1rem, 7.6vw, 3.6rem); }
-  .strip-inner { flex-wrap: wrap; justify-content: flex-start; gap: .35rem 1.3rem; padding-block: .75rem; }
-}
-@media (max-width: 360px) {
-  .header-inner .button { padding: .7rem; gap: .45rem; }
-  .brand { font-size: 1.3rem; }
-  .brand-mark { width: 32px; height: 32px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+h1 {
+  z-index: 1;
+  margin: 0;
+  font-family: "Baskerville", "Times New Roman", serif;
+  font-size: clamp(2.1rem, 7.5vw, 8rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.057em;
+  text-align: center;
+  text-shadow: 0 2px 18px #000, 0 0 46px #000;
 }
